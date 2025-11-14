@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Data Display</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        div {
+            margin-bottom: 10px;
+        }
+        label {
+            display: inline-block;
+            width: 80px;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            padding: 10px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>User Information Form</h1>
+
+    <div>
+        <label for="name">Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+    </div>
+
+    <div>
+        <label for="gender">Gender:</label>
+        <select id="gender">
+            <option value="">-- Select --</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="birthday">Birthday:</label>
+        <input type="date" id="birthday">
+    </div>
+
+    <button id="btn">Submit</button>
+
+    <div id="result">
+        A message will appear here...
+    </div>
+
+    <hr>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const button = document.getElementById("btn");
+
+            button.addEventListener("click", function() {
+                const name = document.getElementById("name").value;
+                const gender = document.getElementById("gender").value;
+                const birthday = document.getElementById("birthday").value;
+                
+                document.getElementById("result").textContent = "Hello, " + name + "! You are a... " + gender + ". Your birthday is on... " + birthday + "!";
+            });
+        });
+    </script>
+
+</body>
+</html>
